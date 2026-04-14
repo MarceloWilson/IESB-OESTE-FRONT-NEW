@@ -1,28 +1,27 @@
 /* Variáveis de cor (facilita manutenção e deixa mais profissional) */
 :root {
-  --bg: #0f172a;           /* fundo escuro elegante */
-  --card: #111827;         /* fundo do formulário */
-  --primary: #6366f1;      /* roxo moderno */
+  --bg: #0f172a; /* fundo escuro elegante */
+  --card: #111827; /* fundo do formulário */
+  --primary: #6366f1; /* roxo moderno */
   --primary-hover: #4f46e5;
-  --text: #e5e7eb;         /* texto claro */
-  --text-soft: #9ca3af;    /* texto secundário */
+  --text: #e5e7eb; /* texto claro */
+  --text-soft: #9ca3af; /* texto secundário */
   --border: #1f2937;
 }
 
-/* Fundo geral */
+
 body {
   background: var(--bg);
   color: var(--text);
   font-family: 'Inter', sans-serif;
 }
 
-/* Formulário central */
 .form {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  
+
   gap: 2rem;
   padding: 2.5rem;
 
