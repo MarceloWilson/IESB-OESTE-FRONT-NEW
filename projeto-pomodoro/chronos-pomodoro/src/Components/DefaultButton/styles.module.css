@@ -12,7 +12,7 @@
   transition: all 0.1s ease-in-out;
 }
 
-/* O ícone do Lucide React é renderizado como um <svg> */
+
 .button svg {
   width: 3.2rem;
   height: 3.2rem;

@@ -11,3 +11,5 @@ export function Footer() {
     </footer>
   );
 }
+
+//index

@@ -6,8 +6,7 @@ import { DefaultInput } from './Components/DefaultInput';
 import { Cycles } from './Components/Cycles';
 import { DefaultButton } from './Components/DefaultButton';
 import { PlayCircleIcon } from 'lucide-react';
-import { Footer } from './Components/Footer'; // <-- Importado!
-
+import { Footer } from './Components/Footer'; 
 import './styles/theme.css';
 import './styles/global.css';
 
