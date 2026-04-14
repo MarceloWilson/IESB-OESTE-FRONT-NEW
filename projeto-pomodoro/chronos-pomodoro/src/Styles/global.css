@@ -92,7 +92,7 @@ button:hover {
   transform: translateY(-1px);
 }
 
-/* Active (clique) */
+
 button:active {
   transform: scale(0.98);
 }

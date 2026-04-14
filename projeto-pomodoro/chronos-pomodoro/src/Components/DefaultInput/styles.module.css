@@ -10,6 +10,6 @@
   border: 0.2rem solid transparent;
   border-bottom: 0.2rem solid var(--primary);
 
-  /* Transição suave de 0.1s para quando o estado (foco, cor) mudar */
+
   transition: all 0.1s ease-in-out;
 }
