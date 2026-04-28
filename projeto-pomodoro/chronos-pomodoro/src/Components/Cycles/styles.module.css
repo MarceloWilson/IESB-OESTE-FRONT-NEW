@@ -7,7 +7,7 @@
   gap: 1.6rem;
 }
 
-/* Container que segura as bolinhas lado a lado */
+
 .cycleDots {
   display: flex;
   gap: 0.8rem;

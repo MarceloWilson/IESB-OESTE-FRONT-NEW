@@ -5,7 +5,7 @@
   --primary: #6366f1; /* roxo moderno */
   --primary-hover: #4f46e5;
   --text: #e5e7eb; /* texto claro */
-  --text-soft: #9ca3af; /* texto secundário */
+  --text-soft: #9ca3af; 
   --border: #1f2937;
 }
 
@@ -92,7 +92,7 @@ button:hover {
   transform: translateY(-1px);
 }
 
-/* Active (clique) */
+
 button:active {
   transform: scale(0.98);
 }

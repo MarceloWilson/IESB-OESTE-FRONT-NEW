@@ -12,7 +12,7 @@
   text-decoration: none; /* Remove o sublinhado padrão de links */
 }
 
-/* Feedback visual interativo */
+
 .footer a:hover {
   color: var(--text-muted);
   text-decoration: underline; /* Devolve o sublinhado ao passar o mouse */
