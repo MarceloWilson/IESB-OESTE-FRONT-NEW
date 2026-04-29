@@ -1,30 +1,30 @@
 let isRunning = false;
 
 self.onmessage = function (event) {
-  if (isRunning) return;
+    if (isRunning) return;
 
-  isRunning = true;
+    isRunning = true;
 
-  const state = event.data;
-  const { activeTask, secondsRemaining } = state;
+    const state = event.data;
+    const { activeTask, secondsRemaining } = state;
 
-  const endDate = activeTask.startDate + secondsRemaining * 1000;
-  const now = Date.now();
-  let countDownSeconds = Math.ceil((endDate - now) / 1000);
+    const endDate = activeTask.startDate + secondsRemaining * 1000;
+    const now = Date.now();
+    let countDownSeconds = Math.ceil((endDate - now) / 1000);
 
-  function tick() {
-    self.postMessage(countDownSeconds);
+    function tick() {
+        self.postMessage(countDownSeconds);
 
-    const nowInner = Date.now();
-    countDownSeconds = Math.floor((endDate - nowInner) / 1000);
+        const nowInner = Date.now();
+        countDownSeconds = Math.floor((endDate - nowInner) / 1000);
 
-    if (countDownSeconds <= 0) {
-      self.postMessage(0);
-      return;
+        if (countDownSeconds <= 0) {
+            self.postMessage(0);
+            return;
+        }
+
+        setTimeout(tick, 1000);
     }
 
-    setTimeout(tick, 1000);
-  }
-
-  tick();
+    tick();
 };
