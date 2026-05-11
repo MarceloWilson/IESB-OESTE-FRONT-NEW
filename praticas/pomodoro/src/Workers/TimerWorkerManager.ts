@@ -1,33 +1,30 @@
-import type { TaskStateModel } from '../Models/TaskStateModel';
+let instance: TimerWorkerManager | null = null;
 
 export class TimerWorkerManager {
-    private static instance: Worker | null = null;
+  private worker: Worker;
 
-    static getInstance() {
-        if (!TimerWorkerManager.instance) {
-            TimerWorkerManager.instance = new Worker(
-                new URL('./timerWorker.js', import.meta.url)
-            );
-        }
+  private constructor() {
+    this.worker = new Worker(new URL('./timerWorker.js', import.meta.url));
+  }
 
-        return TimerWorkerManager.instance;
+  static getInstance() {
+    if (!instance) {
+      instance = new TimerWorkerManager();
     }
 
-    static postMessage(message: TaskStateModel) {
-        // ✅ recria o worker para evitar travar com isRunning
-        TimerWorkerManager.terminate();
+    return instance;
+  }
 
-        TimerWorkerManager.instance = new Worker(
-            new URL('./timerWorker.js', import.meta.url)
-        );
+  postMessage(message: any) {
+    this.worker.postMessage(message);
+  }
 
-        TimerWorkerManager.instance.postMessage(message);
-    }
+  onmessage(cb: (e: MessageEvent) => void) {
+    this.worker.onmessage = cb;
+  }
 
-    static terminate() {
-        if (TimerWorkerManager.instance) {
-            TimerWorkerManager.instance.terminate();
-            TimerWorkerManager.instance = null;
-        }
-    }
+  terminate() {
+    this.worker.terminate();
+    instance = null;
+  }
 }

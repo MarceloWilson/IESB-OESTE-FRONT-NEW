@@ -1,4 +1,4 @@
-import gravitationalBeep from '../assets/All Witch Sounds (Minecraft) - Sound Effects for editing - Sound Library (youtube).mp3';
+import gravitationalBeep from '../assets/audios/gravitational_beep.mp3';
 
 /**
  * Prepares a short notification sound for playback in the browser.
@@ -10,11 +10,11 @@ import gravitationalBeep from '../assets/All Witch Sounds (Minecraft) - Sound Ef
  * @returns A function that resets `currentTime` to 0 and calls `play()`; rejects are logged.
  */
 export function loadBeep() {
-    const audio = new Audio(gravitationalBeep);
-    audio.load();
-
-    return () => {
-        audio.currentTime = 0;
-        audio.play().catch(error => console.log('Erro ao tocar áudio', error));
-    };
+  const audio = new Audio(gravitationalBeep);
+  audio.load();
+    
+  return () => {
+    audio.currentTime = 0;
+    audio.play().catch(error => console.log('Erro ao tocar áudio', error));
+  };
 }

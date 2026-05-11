@@ -1,18 +1,23 @@
-import { Container } from '../../Components/Container';
-import { CountDown } from '../../Components/Coutdown';
-import { MainForm } from '../../Components/MainForm/index';
-import { MainTemplate } from '../../Templates/MainTemplate/index';
+import { useEffect } from 'react';
+import { Container } from '../../components/Container';
+import { CountDown } from '../../components/CountDown';
+import { MainForm } from '../../components/MainForm';
+import { MainTemplate } from '../../templates/MainTemplate';
 
 export function Home() {
-    return (
-        <MainTemplate>
-            <Container>
-                <CountDown />
-            </Container>
+  useEffect(() => {
+    document.title = 'Chronos Pomodoro';
+  }, []);
 
-            <Container>
-                <MainForm />
-            </Container>
-        </MainTemplate>
-    );
+  return (
+    <MainTemplate>
+      <Container>
+        <CountDown />
+      </Container>
+
+      <Container>
+        <MainForm />
+      </Container>
+    </MainTemplate>
+  );
 }

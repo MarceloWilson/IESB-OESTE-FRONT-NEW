@@ -1,15 +1,16 @@
-import { createContext, useContext } from 'react';
-import type { TaskStateModel } from '../../Models/TaskStateModel';
-import type { TaskActionModel } from '../../Contexts/TaskContext/TaskActions';
+import { createContext, type Dispatch } from 'react';
+import { initialTaskState } from './initialTaskState';
+import type { TaskStateModel } from '../../models/TaskStateModel';
+import type { TaskActionModel } from './TaskActions';
 
-type TaskContextType = {
-    state: TaskStateModel;
-    dispatch: React.Dispatch<TaskActionModel>;
+type TaskContextProps = {
+  state: TaskStateModel;
+  dispatch: Dispatch<TaskActionModel>;
 };
 
-export const TaskContext = createContext({} as TaskContextType);
+const initialContextValue = {
+  state: initialTaskState,
+  dispatch: () => {},
+};
 
-// 🔥 CRIA E EXPORTA O HOOK
-export function useTaskContext() {
-    return useContext(TaskContext);
-}
+export const TaskContext = createContext<TaskContextProps>(initialContextValue);

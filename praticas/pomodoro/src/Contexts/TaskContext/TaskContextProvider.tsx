@@ -2,107 +2,80 @@ import { useEffect, useReducer, useRef } from 'react';
 import { initialTaskState } from './initialTaskState';
 import { taskReducer } from './taskReducer';
 import { TaskContext } from './TaskContext';
-import { TimerWorkerManager } from '../../Workers/TimerWorkerManager';
-import { TaskActionTypes } from './TaskActions';
-import { loadBeep } from '../../Utils/loadBeep';
-
-import { formatSecondsToMinutes } from '../../Utils/formatSecondsToMinutes';
-import type { TaskStateModel } from '../../Models/TaskStateModel';
+import { TimerWorkerManager } from '../../workers/TimerWorkerManager';
+import { TaskActionTypes } from './taskActions';
+import { loadBeep } from '../../utils/loadBeep';
+import type { TaskStateModel } from '../../models/TaskStateModel';
 
 type TaskContextProviderProps = {
-    children: React.ReactNode;
+  children: React.ReactNode;
 };
 
 export function TaskContextProvider({ children }: TaskContextProviderProps) {
-    const [state, dispatch] = useReducer(
-        taskReducer,
-        initialTaskState,
-        (initialState: TaskStateModel) => {
-            try {
-                const storedState = localStorage.getItem('state');
+  const [state, dispatch] = useReducer(taskReducer, initialTaskState, () => {
+    const storageState = localStorage.getItem('state');
 
-                if (!storedState) return initialState;
+    if (storageState === null) return initialTaskState;
 
-                const parsedState = JSON.parse(storedState);
+    const parsedStorageState = JSON.parse(storageState) as TaskStateModel;
 
-                return {
-                    ...initialState,
-                    ...parsedState,
-                    formattedSecondsRemaining: formatSecondsToMinutes(
-                        parsedState.secondsRemaining ?? 0,
-                    ),
-                };
-            } catch {
-                return initialState;
-            }
-        },
-    );
+    return {
+      ...parsedStorageState,
+      activeTask: null,
+      secondsRemaining: 0,
+      formattedSecondsRemaining: '00:00',
+    };
+  });
 
-    const playBeepRef = useRef<ReturnType<typeof loadBeep> | null>(null);
+  const playBeepRef = useRef<ReturnType<typeof loadBeep> | null>(null);
 
-    // ✅ CORREÇÃO AQUI
-    const workerRef = useRef(TimerWorkerManager.getInstance());
+  const worker = TimerWorkerManager.getInstance();
 
-    useEffect(() => {
-        const worker = workerRef.current;
+  useEffect(() => {
+    worker.onmessage(e => {
+      const countDownSeconds = e.data;
 
-        const handleMessage = (e: MessageEvent<number>) => {
-            const countDownSeconds = e.data;
-
-            if (countDownSeconds <= 0) {
-                playBeepRef.current?.();
-                playBeepRef.current = null;
-
-                dispatch({
-                    type: TaskActionTypes.COMPLETE_TASK,
-                });
-
-                TimerWorkerManager.terminate();
-            } else {
-                dispatch({
-                    type: TaskActionTypes.COUNT_DOWN,
-                    payload: { secondsRemaining: countDownSeconds },
-                });
-            }
-        };
-
-        worker.onmessage = handleMessage;
-
-        return () => {
-            worker.onmessage = null;
-        };
-    }, []);
-
-    useEffect(() => {
-        if (!state.activeTask) {
-            TimerWorkerManager.terminate();
-            return;
+      if (countDownSeconds <= 0) {
+        if (playBeepRef.current) {
+          playBeepRef.current();
+          playBeepRef.current = null;
         }
+        dispatch({
+          type: TaskActionTypes.COMPLETE_TASK,
+        });
+        worker.terminate();
+      } else {
+        dispatch({
+          type: TaskActionTypes.COUNT_DOWN,
+          payload: { secondsRemaining: countDownSeconds },
+        });
+      }
+    });
+  }, [worker]);
 
-        TimerWorkerManager.postMessage(state);
-    }, [state]);
+  useEffect(() => {
+    localStorage.setItem('state', JSON.stringify(state));
 
-    useEffect(() => {
-        localStorage.setItem('state', JSON.stringify(state));
-    }, [state]);
+    if (!state.activeTask) {
+      worker.terminate();
+    }
 
-    useEffect(() => {
-        if (!state.activeTask) {
-            playBeepRef.current = null;
-            return;
-        }
+    document.title = `${state.formattedSecondsRemaining} - Chronos Pomodoro`;
 
-        if (playBeepRef.current === null) {
-            const play = loadBeep();
-            playBeepRef.current = play;
+    worker.postMessage(state);
+  }, [worker, state]);
 
-            play();
-        }
-    }, [state.activeTask]);
+  useEffect(() => {
+    if (state.activeTask && playBeepRef.current === null) {
+      playBeepRef.current = loadBeep();
+    } else {
+      playBeepRef.current = null;
+    }
+  }, [state.activeTask]);
 
-    return (
-        <TaskContext.Provider value={{ state, dispatch }}>
-            {children}
-        </TaskContext.Provider>
-    );
+  return (
+    <TaskContext.Provider value={{ state, dispatch }}>
+      {children}
+    </TaskContext.Provider>
+  );
 }
