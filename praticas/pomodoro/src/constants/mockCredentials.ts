@@ -1,2 +1,2 @@
-export const MOCK_USERNAME = 'bh';
-export const MOCK_PASSWORD = 'flamengo';
+export const MOCK_USERNAME = 'neymar';
+export const MOCK_PASSWORD = 'copa';

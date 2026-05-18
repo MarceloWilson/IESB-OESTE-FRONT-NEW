@@ -1,6 +1,6 @@
 import cors from 'cors';
 import express from 'express';
-import { settingsRouter } from './routes/setting.routes.js';
+import { settingsRouter } from './routes/settings.routes.js';
 import { tasksRouter } from './routes/tasks.routes.js';
 
 export const app = express();

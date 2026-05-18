@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
-import { Container } from '../../Components/Container';
-import { GenericHtml } from '../../Components/GenericHtml';
-import { Heading } from '../../Components/Heading';
-import { RouterLink } from '../../Components/RouterLink';
-import { MainTemplate } from '../../Templates/MainTemplate';
+import { Container } from '../../components/Container';
+import { GenericHtml } from '../../components/GenericHTML';
+import { Heading } from '../../components/Heading';
+import { RouterLink } from '../../components/RouterLink';
+import { MainTemplate } from '../../templates/MainTemplate';
 
 export function AboutPomodoro() {
   useEffect(() => {

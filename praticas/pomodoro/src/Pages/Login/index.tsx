@@ -16,20 +16,20 @@ export function Login() {
     e.preventDefault();
 
     if (!username.trim()) {
-      showMessage.warn('Por favor, informe seu usuário');
+      showMessage.warn('Informe o usuário');
       return;
     }
 
     if (!password) {
-      showMessage.warn('Por favor, informe sua senha');
+      showMessage.warn('Informe a senha');
       return;
     }
 
     if (login(username, password)) {
-      showMessage.success('Login realizado com sucesso! Bem-vindo(a)!');
+      showMessage.success('Bem-vindo!');
       navigate('/home');
     } else {
-      showMessage.error('Usuário ou senha incorretos. Tente novamente.');
+      showMessage.error('Usuário ou senha inválidos');
     }
   }
 
@@ -63,7 +63,7 @@ return (
         <button
           type="button"
           className={styles.secondaryButton}
-          onClick={() => showMessage.info('Funcionalidade de cadastro disponível em breve!')}
+          onClick={() => showMessage.info('Cadastro em breve')}
         >
           Cadastrar
         </button>
@@ -71,7 +71,7 @@ return (
         <button
           type="button"
           className={styles.secondaryButton}
-          onClick={() => showMessage.info('Funcionalidade de recuperação de senha disponível em breve!')}
+          onClick={() => showMessage.info('Recuperação em breve')}
         >
           Esqueci minha senha
         </button>

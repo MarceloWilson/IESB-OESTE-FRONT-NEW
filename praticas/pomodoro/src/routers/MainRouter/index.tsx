@@ -5,8 +5,8 @@ import { Home } from '../../pages/Home';
 import { useEffect } from 'react';
 import { History } from '../../pages/History';
 import { Settings } from '../../pages/Settings';
-import { ProtectedRoute } from '../../Components/ProtectedRoute';
-import { PublicOnlyRoute } from '../../Components/PublicOnlyRoute';
+import { ProtectedRoute } from '../../components/ProtectedRoute';
+import { PublicOnlyRoute } from '../../components/PublicOnlyRoute';
 import { Login } from '../../pages/Login';
 
 function ScrollToTop() {

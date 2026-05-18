@@ -1,7 +1,7 @@
 // AuthContextProvider.tsx - esqueleto
 import { useCallback, useMemo, useState } from 'react';
 import { AuthContext } from './AuthContext';
-import { validateMockLogin } from '../../Utils/validateMockLogin';
+import { validateMockLogin } from '../../utils/validateMockLogin';
 
 const STORAGE_KEY = 'chronos-auth';
 
