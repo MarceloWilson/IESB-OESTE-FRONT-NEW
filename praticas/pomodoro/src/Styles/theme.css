@@ -1,138 +1,159 @@
-/* Fonte moderna */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
-/* =========================
-   🇧🇷 TEMA BRASIL — DARK
-========================= */
-
 :root {
-  /* Neutros */
-  --gray-100: #f8faf8;
-  --gray-200: #dfe7e2;
-  --gray-300: #bcc8c0;
-  --gray-400: #8ca095;
-  --gray-500: #64766d;
-  --gray-600: #46554d;
-  --gray-700: #25332c;
-  --gray-800: #132019;
-  --gray-900: #09110d;
+  /* ========= BASE ========= */
+  --gray-100: #f4f4f9;
+  --gray-200: #e0e0ea;
+  --gray-300: #b5b5c8;
+  --gray-400: #8888a3;
+  --gray-500: #62627e;
+  --gray-600: #46465e;
+  --gray-700: #2d2d42;
+  --gray-800: #1b1b29;
+  --gray-900: #13131f;
 
-  /* Superfícies */
-  --surface-primary: rgba(19, 32, 25, 0.92);
-  --surface-secondary: #09110d;
+  /* ========= PRIMARY ========= */
+  --primary-light: #b47cff;
+  --primary: #8a2be2;
+  --primary-dark: #5c11a6;
 
-  /* Bordas */
-  --border-default: rgba(255, 223, 0, 0.12);
-  --border-strong: rgba(255, 223, 0, 0.22);
+  /* ========= LINKS ========= */
+  --link-color: #b47cff;
+  --link-hover: #e0b3ff;
 
-  /* 🇧🇷 Primária */
-  --primary-light: #24c768;
-  --primary: #009c3b;
-  --primary-dark: #006b2a;
+  /* ========= STATUS ========= */
+  --success: #00f5d4;
+  --warning: #fee440;
+  --error: #f15bb5;
+  --info: #00bbf9;
 
-  /* 🇧🇷 Secundária */
-  --secondary: #ffdf00;
-  --secondary-dark: #d4b800;
-
-  /* Gradiente */
-  --gradient-primary: linear-gradient(
-    135deg,
-    var(--primary),
-    var(--primary-light)
-  );
-
-  /* Links */
-  --link-color: #ffe45c;
-  --link-hover: #fff3a3;
-
-  /* Estados */
-  --success: #22c55e;
-  --warning: #ffdf00;
-  --error: #ef4444;
-  --info: #3b82f6;
-
-  /* Texto */
-  --text-default: #f5f7f6;
-  --text-muted: #a7b6ae;
+  /* ========= TEXT ========= */
+  --text-default: #e0e0ea;
+  --text-muted: #8888a3;
 
   --text-over-primary: #ffffff;
-  --text-over-primary-dark: #d7ffe6;
-  --text-over-primary-light: #08140f;
-
-  --text-over-success: #052e16;
-  --text-over-warning: #2b2200;
+  --text-over-primary-dark: #e0e0ea;
+  --text-over-primary-light: #13131f;
+  --text-over-success: #13131f;
+  --text-over-warning: #13131f;
   --text-over-error: #ffffff;
-  --text-over-info: #eff6ff;
+  --text-over-info: #13131f;
 
-  /* Desabilitado */
-  --disabled: #1c2822;
-  --text-disabled: #5f7267;
+  /* ========= DISABLED ========= */
+  --disabled: #2d2d42;
+  --text-disabled: #62627e;
 
-  /* Focus */
-  --focus-ring: rgba(255, 223, 0, 0.16);
+  /* ========= UI ========= */
+  --radius-sm: 0.8rem;
+  --radius-md: 1.2rem;
+  --radius-lg: 2rem;
 
-  /* Sombras */
-  --shadow-sm:
-    0 4px 10px rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0 4px 12px rgba(0,0,0,.20);
+  --shadow-md: 0 8px 24px rgba(0,0,0,.30);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,.45);
 
-  --shadow-md:
-    0 10px 28px rgba(0, 0, 0, 0.35);
+  --transition: all .25s ease-in-out;
 
-  --shadow-lg:
-    0 24px 48px rgba(0, 0, 0, 0.45);
-
-  /* 🔔 Toastify */
-  --toastify-color-light: var(--surface-primary);
-  --toastify-color-dark: var(--surface-primary);
-
+  /* ========= TOASTIFY ========= */
+  --toastify-color-light: var(--text-default);
+  --toastify-color-dark: var(--text-default);
   --toastify-color-info: var(--info);
   --toastify-color-success: var(--success);
   --toastify-color-warning: var(--warning);
   --toastify-color-error: var(--error);
-
-  --toastify-text-color-light: #08140f;
-  --toastify-text-color-dark: var(--text-default);
-
+  --toastify-text-color-light: #0a0f1a;
+  --toastify-text-color-dark: #e6e9f0;
   --toastify-color-progress-light: var(--primary);
   --toastify-color-progress-dark: var(--primary);
 }
 
-/* =========================
-   ☀️ TEMA BRASIL — LIGHT
-========================= */
-
+/* ========= LIGHT MODE ========= */
 :root[data-theme='light'] {
-  /* Neutros */
-  --gray-100: #0b1a12;
-  --gray-200: #183225;
-  --gray-300: #29503d;
-  --gray-400: #3f6d55;
-  --gray-500: #5f8b73;
-  --gray-600: #8ca795;
-  --gray-700: #d8e4dc;
-  --gray-800: #eef4f0;
-  --gray-900: #f8fbf9;
+  --gray-100: #0a0f1a;
+  --gray-200: #181f2e;
+  --gray-300: #272f43;
+  --gray-400: #363d56;
+  --gray-500: #454f6a;
+  --gray-600: #555f7d;
+  --gray-700: #aab3cc;
+  --gray-800: #cdd3e1;
+  --gray-900: #e6e9f0;
 
-  /* Superfícies */
-  --surface-primary: #ffffff;
-  --surface-secondary: #f5f9f6;
+  --text-default: #0a0f1a;
+  --text-muted: #272f43;
 
-  /* Bordas */
-  --border-default: rgba(0, 156, 59, 0.12);
-  --border-strong: rgba(0, 156, 59, 0.22);
+  --link-color: #0b8a60;
+  --link-hover: #065f46;
 
-  /* Texto */
-  --text-default: #102117;
-  --text-muted: #4e6357;
+  --toastify-text-color-light: #e6e9f0;
+  --toastify-text-color-dark: #e6e9f0;
+}
 
-  /* Links */
-  --link-color: #008c35;
-  --link-hover: #006b2a;
+/* ========= GLOBAL ========= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-  /* Focus */
-  --focus-ring: rgba(255, 223, 0, 0.22);
+html {
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+}
 
-  /* Toastify */
-  --toastify-text-color-light: var(--text-default);
-  --toastify-text-color-dark: var(--text-default);
+body {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.6rem;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top right,
+      rgba(138, 43, 226, 0.15),
+      transparent 30%),
+    linear-gradient(135deg,
+      var(--gray-900),
+      var(--gray-800));
+  color: var(--text-default);
+  transition: var(--transition);
+}
+
+/* ========= SCROLL ========= */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gray-800);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-light);
+}
+
+/* ========= LINKS ========= */
+a {
+  color: var(--link-color);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+/* ========= BUTTON BASE ========= */
+button {
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
 }

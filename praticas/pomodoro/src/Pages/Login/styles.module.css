@@ -1,75 +1,140 @@
 .container {
   min-height: 100vh;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--gray-900);
+
+  padding: 2rem;
+
+  background:
+    radial-gradient(circle at top right,
+      rgba(138, 43, 226, 0.18),
+      transparent 30%),
+    linear-gradient(
+      135deg,
+      var(--gray-900),
+      var(--gray-800)
+    );
 }
 
 .form {
   width: 100%;
-  max-width: 40rem;
+  max-width: 42rem;
 
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 2.4rem;
 
-  padding: 3.2rem;
-  border-radius: 1.6rem;
+  padding: 4rem 3.2rem;
 
-  background: var(--gray-800);
-  box-shadow: 0 0 0 1px var(--gray-700), 0 1rem 3rem rgba(0, 0, 0, 0.4);
+  border-radius: var(--radius-lg);
+
+  background: rgba(27, 27, 41, 0.88);
+  backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.03),
+    0 1.5rem 4rem rgba(0, 0, 0, 0.45);
+
+  transition: var(--transition);
+}
+
+.form:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 0 1px rgba(180,124,255,0.15),
+    0 2rem 5rem rgba(0, 0, 0, 0.55);
 }
 
 .title {
-  font-size: 2.4rem;
-  font-weight: 600;
+  font-size: 2.8rem;
+  font-weight: 700;
   text-align: center;
+  letter-spacing: -0.05rem;
+
   color: var(--text-default);
 }
 
 .subtitle {
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   text-align: center;
+  line-height: 1.6;
+
   color: var(--text-muted);
 }
 
 .actions {
   display: flex;
   flex-direction: column;
-  gap: 1.2rem;
+  gap: 1.6rem;
 }
 
 .submitButton {
-  height: 4.4rem;
-  border: none;
-  border-radius: 0.8rem;
+  height: 5rem;
 
-  font-weight: 500;
+  border: none;
+  border-radius: var(--radius-md);
+
+  font-size: 1.5rem;
+  font-weight: 600;
+
   cursor: pointer;
 
-  background: var(--primary);
+  background: linear-gradient(
+    135deg,
+    var(--primary-light),
+    var(--primary)
+  );
+
   color: var(--text-over-primary);
 
-  transition: 0.2s;
+  box-shadow: 0 8px 20px rgba(138, 43, 226, 0.35);
+
+  transition: var(--transition);
 }
 
 .submitButton:hover {
-  background: var(--primary-dark);
+  transform: translateY(-2px);
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--primary-dark)
+  );
+  box-shadow: 0 12px 28px rgba(138, 43, 226, 0.5);
+}
+
+.submitButton:active {
+  transform: scale(0.98);
 }
 
 .secondaryButton {
   background: transparent;
   border: none;
 
-  font-size: 1.3rem;
+  font-size: 1.4rem;
+  font-weight: 500;
+
   color: var(--link-color);
 
   cursor: pointer;
-  transition: 0.2s;
+
+  transition: var(--transition);
 }
 
 .secondaryButton:hover {
   color: var(--link-hover);
   text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .form {
+    padding: 3rem 2.4rem;
+  }
+
+  .title {
+    font-size: 2.3rem;
+  }
 }
